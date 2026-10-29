@@ -102,7 +102,7 @@ public class DefaultRestApiClient : IRestApiClient
             var response = await RateLimiter.ExecuteAsync(request, cancellationToken).ConfigureAwait(false);
             defaultOptions?.HeadersAction?.Invoke(new DefaultRestResponseHeaders(response.HttpResponse.Headers));
 
-            if (response.HttpResponse.StatusCode.IsSuccess())
+            if (response.HttpResponse.StatusCode.IsSuccess() && !IsSearchIndexNotReady(route, response.HttpResponse.StatusCode))
             {
                 return readResponseBody && response.HttpResponse.StatusCode != HttpResponseStatusCode.NoContent
                     ? await response.HttpResponse.ReadAsync(cancellationToken).ConfigureAwait(false)
@@ -131,5 +131,10 @@ public class DefaultRestApiClient : IRestApiClient
 
             throw new RestApiException(response.HttpResponse, response.HttpResponse.ReasonPhrase, errorModel);
         }
+    }
+
+    private static bool IsSearchIndexNotReady(IFormattedRoute route, HttpResponseStatusCode statusCode)
+    {
+        return statusCode == HttpResponseStatusCode.Accepted && route.BaseRoute.Equals(Route.Guild.SearchMessages);
     }
 }

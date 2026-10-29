@@ -157,7 +157,7 @@ public class NoContentResponseTests
     {
         var rateLimiter = new FakeRestRateLimiter
         {
-            HttpResponse = httpResponse
+            HttpResponses = [httpResponse]
         };
 
         return new DefaultRestApiClient(

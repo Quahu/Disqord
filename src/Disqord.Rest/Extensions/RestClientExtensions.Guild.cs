@@ -8,6 +8,7 @@ using Disqord.Http;
 using Disqord.Models;
 using Disqord.Rest.Api;
 using Disqord.Rest.Pagination;
+using Disqord.Serialization.Json;
 using Qommon;
 using Qommon.Collections.ReadOnly;
 
@@ -1082,10 +1083,21 @@ public static partial class RestClientExtensions
             var delay = TimeSpan.FromSeconds(1);
             while (true)
             {
-                model = await client.ApiClient.SearchMessagesAsync(guildId, queryParameters, options, cancellationToken).ConfigureAwait(false);
-                if (!model.DoingDeepHistoricalIndex)
+                try
                 {
-                    break;
+                    model = await client.ApiClient.SearchMessagesAsync(guildId, queryParameters, options, cancellationToken).ConfigureAwait(false);
+                    if (!model.DoingDeepHistoricalIndex)
+                    {
+                        break;
+                    }
+                }
+                catch (RestApiException ex) when (IsSearchIndexNotReady(ex))
+                {
+                    if (TryGetRetryAfter(ex, out var retryAfter))
+                    {
+                        await Task.Delay(retryAfter, cancellationToken).ConfigureAwait(false);
+                        continue;
+                    }
                 }
 
                 await Task.Delay(delay, cancellationToken).ConfigureAwait(false);
@@ -1098,6 +1110,25 @@ public static partial class RestClientExtensions
         }
 
         return new TransientMessageSearchResponse(client, model);
+    }
+
+    private static bool IsSearchIndexNotReady(RestApiException exception)
+    {
+        return exception.StatusCode == HttpResponseStatusCode.Accepted && exception.IsError(RestApiErrorCode.SearchMessagesError);
+    }
+
+    private static bool TryGetRetryAfter(RestApiException exception, out TimeSpan retryAfter)
+    {
+        if (exception.ErrorModel is { } errorModel
+            && JsonModel.TryGetExtensionDatum<double?>(errorModel, "retry_after", out var retryAfterSeconds)
+            && retryAfterSeconds > 0)
+        {
+            retryAfter = TimeSpan.FromSeconds(retryAfterSeconds.Value);
+            return true;
+        }
+
+        retryAfter = default;
+        return false;
     }
 
     private static void PopulateSearchQueryParameters(LocalMessageSearch search, Dictionary<string, object> queryParameters)

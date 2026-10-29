@@ -13,7 +13,7 @@ internal sealed class FakeRestRateLimiter : IRestRateLimiter
 
     public ILogger Logger => NullLogger.Instance;
 
-    public required FakeHttpResponse HttpResponse { get; init; }
+    public required IReadOnlyList<FakeHttpResponse> HttpResponses { get; init; }
 
     public List<IRestRequest> Requests { get; } = [];
 
@@ -36,7 +36,8 @@ internal sealed class FakeRestRateLimiter : IRestRateLimiter
 
     public Task<IRestResponse> ExecuteAsync(IRestRequest request, CancellationToken cancellationToken)
     {
+        var httpResponse = HttpResponses[Requests.Count];
         Requests.Add(request);
-        return Task.FromResult<IRestResponse>(new DefaultRestResponse(HttpResponse));
+        return Task.FromResult<IRestResponse>(new DefaultRestResponse(httpResponse));
     }
 }
