@@ -39,6 +39,11 @@ public abstract class PagedEnumerator<TPage, TEntity> : IPagedEnumerator<TEntity
     /// </summary>
     protected TPage? CurrentPage { get; private set; }
 
+    /// <summary>
+    ///     Gets whether a page that consumes fewer items than <see cref="PageSize"/> ends the enumeration.
+    /// </summary>
+    protected virtual bool EndsOnPartialPage => true;
+
     protected PagedEnumerator(IRestClient client, int remaining, IRestRequestOptions? options = null, CancellationToken cancellationToken = default)
     {
         Guard.IsNotNull(client);
@@ -121,7 +126,7 @@ public abstract class PagedEnumerator<TPage, TEntity> : IPagedEnumerator<TEntity
         if (!isDone)
         {
             var consumed = GetConsumedCount(page);
-            if (consumed < PageSize)
+            if (consumed < PageSize && EndsOnPartialPage)
             {
                 // If the consumed count is less than the page size,
                 // it means there are no more items beyond the ones we just received.

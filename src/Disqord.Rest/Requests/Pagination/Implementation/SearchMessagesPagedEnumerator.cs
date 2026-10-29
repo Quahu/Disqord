@@ -1,3 +1,4 @@
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -14,6 +15,9 @@ public class SearchMessagesPagedEnumerator : PagedEnumerator<IMessageSearchRespo
     /// </summary>
     public new IMessageSearchResponse? CurrentPage => base.CurrentPage;
 
+    // Discord can return fewer results than requested before the last page.
+    protected override bool EndsOnPartialPage => false;
+
     private readonly Snowflake _guildId;
     private readonly LocalMessageSearch _search;
     private readonly MessageSearchSortMode _sortBy;
@@ -23,6 +27,7 @@ public class SearchMessagesPagedEnumerator : PagedEnumerator<IMessageSearchRespo
     private readonly bool _waitUntilIndexReady;
 
     private int _offset;
+    private int _lastRequestedCount;
 
     public SearchMessagesPagedEnumerator(
         IRestClient client,
@@ -53,7 +58,8 @@ public class SearchMessagesPagedEnumerator : PagedEnumerator<IMessageSearchRespo
         if (_offset > Discord.Limits.Rest.MaxSearchMessagesOffset)
             return null;
 
-        var response = await Client.InternalSearchMessagesAsync(_guildId, _search, NextPageSize, _sortBy, _sortOrder,
+        _lastRequestedCount = NextPageSize;
+        var response = await Client.InternalSearchMessagesAsync(_guildId, _search, _lastRequestedCount, _sortBy, _sortOrder,
             offset: _offset, minId: _afterId, maxId: _beforeId,
             _waitUntilIndexReady, options, cancellationToken).ConfigureAwait(false);
 
@@ -65,5 +71,7 @@ public class SearchMessagesPagedEnumerator : PagedEnumerator<IMessageSearchRespo
         => page.FoundMessages as IReadOnlyList<IMessageSearchFoundMessage> ?? page.FoundMessages.ToArray();
 
     protected override int GetConsumedCount(IMessageSearchResponse page)
-        => page.FoundMessages.Count;
+    {
+        return Math.Min(page.FoundMessages.Count, _lastRequestedCount);
+    }
 }

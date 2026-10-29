@@ -1007,7 +1007,7 @@ public static partial class RestClientExtensions
             }
 
             var count = page.FoundMessages.Count;
-            if (count == 0 || count < pageSize)
+            if (count == 0)
             {
                 break;
             }

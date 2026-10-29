@@ -55,6 +55,29 @@ public class PagedEnumeratorTests
         Assert.That(enumerator.NextPageCoreAsyncCallCount, Is.EqualTo(2));
     }
 
+    [Test]
+    public async Task MoveNextAsync_PartialPageWithItemsRemaining_EndsWithoutFetchingAgain()
+    {
+        // Arrange
+        var pages = new Queue<IReadOnlyList<string>>();
+        pages.Enqueue(new[] { "a", "b" });
+        pages.Enqueue(new[] { "c" });
+        var enumerator = new UnsignaledTestPagedEnumerator(pageSize: 2, remaining: 5, pages: pages);
+
+        // Act
+        var firstMoveNext = await enumerator.MoveNextAsync();
+        var secondMoveNext = await enumerator.MoveNextAsync();
+        var remainingAfterPartialPage = enumerator.RemainingCount;
+        var thirdMoveNext = await enumerator.MoveNextAsync();
+
+        // Assert
+        Assert.That(firstMoveNext, Is.True);
+        Assert.That(secondMoveNext, Is.True);
+        Assert.That(remainingAfterPartialPage, Is.EqualTo(0));
+        Assert.That(thirdMoveNext, Is.False);
+        Assert.That(enumerator.NextPageCoreAsyncCallCount, Is.EqualTo(2));
+    }
+
     private sealed class TestPagedEnumerator : PagedEnumerator<string>
     {
         public override int PageSize { get; }
