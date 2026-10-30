@@ -179,6 +179,18 @@ public abstract partial class DiscordBotBase
                     }
                 }
 
+                static void GetDefaultRequiredAuthorPermissions(IReadOnlyList<Attribute> customAttributes, ref Optional<Permissions> requiredMemberPermissions)
+                {
+                    var customAttributeCount = customAttributes.Count;
+                    for (var i = 0; i < customAttributeCount; i++)
+                    {
+                        if (customAttributes[i] is DefaultRequiredAuthorPermissionsAttribute defaultRequiredAuthorPermissionsAttribute)
+                        {
+                            requiredMemberPermissions = requiredMemberPermissions.GetValueOrDefault() | defaultRequiredAuthorPermissionsAttribute.Permissions;
+                        }
+                    }
+                }
+
                 static bool IsAgeRestricted(IReadOnlyList<ICheck> checks)
                 {
                     var checkCount = checks.Count;
@@ -209,12 +221,14 @@ public abstract partial class DiscordBotBase
                 {
                     module = modules[i];
                     GetPermissions(module.Checks, ref requiredMemberPermissions, ref isEnabledInPrivateChannels);
+                    GetDefaultRequiredAuthorPermissions(module.CustomAttributes, ref requiredMemberPermissions);
 
                     if (!isAgeRestricted)
                         isAgeRestricted = IsAgeRestricted(module.Checks);
                 }
 
                 GetPermissions(command.Checks, ref requiredMemberPermissions, ref isEnabledInPrivateChannels);
+                GetDefaultRequiredAuthorPermissions(command.CustomAttributes, ref requiredMemberPermissions);
 
                 if (!isAgeRestricted)
                     isAgeRestricted = IsAgeRestricted(command.Checks);
