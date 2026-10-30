@@ -1,4 +1,4 @@
-namespace Disqord;
+﻿namespace Disqord;
 
 public readonly partial struct GuildFeatures
 {
@@ -212,4 +212,9 @@ public readonly partial struct GuildFeatures
     ///     The guild has created soundboard sounds.
     /// </summary>
     public const string Soundboard = "SOUNDBOARD";
+
+    /// <summary>
+    ///     The guild requires the <see cref="Permissions.Administrator"/> permission to prune members.
+    /// </summary>
+    public const string PruneRequiresAdmin = "PRUNE_REQUIRES_ADMIN";
 }

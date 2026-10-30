@@ -227,6 +227,11 @@ public readonly partial struct GuildFeatures : IReadOnlyList<string>
     /// </summary>
     public bool HasSoundboard => Has(Soundboard);
 
+    /// <summary>
+    ///     Gets whether the guild requires the <see cref="Permissions.Administrator"/> permission to prune members.
+    /// </summary>
+    public bool HasPruneRequiresAdmin => Has(PruneRequiresAdmin);
+
     private readonly IReadOnlyList<string>? _features;
 
     public GuildFeatures(IReadOnlyList<string> features)
