@@ -86,6 +86,12 @@ public interface IEmbed : IEntity
     IReadOnlyList<IEmbedField> Fields { get; }
 
     /// <summary>
+    ///     Gets the components of this embed.
+    ///     Only <c>components</c> embeds, i.e. link previews built from components, have components.
+    /// </summary>
+    IReadOnlyList<IComponent> Components { get; }
+
+    /// <summary>
     ///     Gets the flags of this embed.
     /// </summary>
     EmbedFlags Flags { get; }

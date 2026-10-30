@@ -45,6 +45,9 @@ public class EmbedJsonModel : JsonModel
     [JsonProperty("fields")]
     public Optional<EmbedFieldJsonModel[]> Fields;
 
+    [JsonProperty("components")]
+    public Optional<IJsonArray> Components;
+
     [JsonProperty("flags")]
     public Optional<EmbedFlags> Flags;
 

@@ -9,7 +9,8 @@ namespace Disqord;
 /// <summary>
 ///     Represents a transient message embed.
 /// </summary>
-public class TransientEmbed : TransientEntity<EmbedJsonModel>, IEmbed
+public class TransientEmbed(EmbedJsonModel model)
+    : TransientEntity<EmbedJsonModel>(model), IEmbed
 {
     /// <inheritdoc/>
     public string? Title => Model.Title.GetValueOrDefault();
@@ -35,12 +36,13 @@ public class TransientEmbed : TransientEntity<EmbedJsonModel>, IEmbed
         get
         {
             if (!Model.Image.HasValue)
+            {
                 return null;
+            }
 
-            return _image ??= new TransientEmbedImage(Model.Image.Value);
+            return field ??= new TransientEmbedImage(Model.Image.Value);
         }
     }
-    private IEmbedImage? _image;
 
     /// <inheritdoc/>
     public IEmbedThumbnail? Thumbnail
@@ -48,12 +50,13 @@ public class TransientEmbed : TransientEntity<EmbedJsonModel>, IEmbed
         get
         {
             if (!Model.Thumbnail.HasValue)
+            {
                 return null;
+            }
 
-            return _thumbnail ??= new TransientEmbedThumbnail(Model.Thumbnail.Value);
+            return field ??= new TransientEmbedThumbnail(Model.Thumbnail.Value);
         }
     }
-    private IEmbedThumbnail? _thumbnail;
 
     /// <inheritdoc/>
     public IEmbedVideo? Video
@@ -61,12 +64,13 @@ public class TransientEmbed : TransientEntity<EmbedJsonModel>, IEmbed
         get
         {
             if (!Model.Video.HasValue)
+            {
                 return null;
+            }
 
-            return _video ??= new TransientEmbedVideo(Model.Video.Value);
+            return field ??= new TransientEmbedVideo(Model.Video.Value);
         }
     }
-    private IEmbedVideo? _video;
 
     /// <inheritdoc/>
     public IEmbedProvider? Provider
@@ -74,12 +78,13 @@ public class TransientEmbed : TransientEntity<EmbedJsonModel>, IEmbed
         get
         {
             if (!Model.Provider.HasValue)
+            {
                 return null;
+            }
 
-            return _provider ??= new TransientEmbedProvider(Model.Provider.Value);
+            return field ??= new TransientEmbedProvider(Model.Provider.Value);
         }
     }
-    private IEmbedProvider? _provider;
 
     /// <inheritdoc/>
     public IEmbedFooter? Footer
@@ -87,12 +92,13 @@ public class TransientEmbed : TransientEntity<EmbedJsonModel>, IEmbed
         get
         {
             if (!Model.Footer.HasValue)
+            {
                 return null;
+            }
 
-            return _footer ??= new TransientEmbedFooter(Model.Footer.Value);
+            return field ??= new TransientEmbedFooter(Model.Footer.Value);
         }
     }
-    private IEmbedFooter? _footer;
 
     /// <inheritdoc/>
     public IEmbedAuthor? Author
@@ -100,12 +106,13 @@ public class TransientEmbed : TransientEntity<EmbedJsonModel>, IEmbed
         get
         {
             if (!Model.Author.HasValue)
+            {
                 return null;
+            }
 
-            return _author ??= new TransientEmbedAuthor(Model.Author.Value);
+            return field ??= new TransientEmbedAuthor(Model.Author.Value);
         }
     }
-    private IEmbedAuthor? _author;
 
     /// <inheritdoc/>
     public IReadOnlyList<IEmbedField> Fields
@@ -113,17 +120,28 @@ public class TransientEmbed : TransientEntity<EmbedJsonModel>, IEmbed
         get
         {
             if (!Model.Fields.HasValue || Model.Fields.Value.Length == 0)
+            {
                 return ReadOnlyList<IEmbedField>.Empty;
+            }
 
-            return _fields ??= Model.Fields.Value.ToReadOnlyList(model => new TransientEmbedField(model));
+            return field ??= Model.Fields.Value.ToReadOnlyList(static model => new TransientEmbedField(model));
         }
     }
-    private IReadOnlyList<IEmbedField>? _fields;
+
+    /// <inheritdoc/>
+    public IReadOnlyList<IComponent> Components
+    {
+        get
+        {
+            if (!Model.Components.HasValue || Model.Components.Value.Count == 0)
+            {
+                return ReadOnlyList<IComponent>.Empty;
+            }
+
+            return field ??= Model.Components.Value.ToReadOnlyList(static node => TransientComponent.Create(node!.ToType<BaseComponentJsonModel>()!));
+        }
+    }
 
     /// <inheritdoc/>
     public EmbedFlags Flags => Model.Flags.GetValueOrDefault();
-
-    public TransientEmbed(EmbedJsonModel model)
-        : base(model)
-    { }
 }
