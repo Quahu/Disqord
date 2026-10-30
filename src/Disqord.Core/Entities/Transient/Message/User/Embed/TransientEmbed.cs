@@ -120,6 +120,9 @@ public class TransientEmbed : TransientEntity<EmbedJsonModel>, IEmbed
     }
     private IReadOnlyList<IEmbedField>? _fields;
 
+    /// <inheritdoc/>
+    public EmbedFlags Flags => Model.Flags.GetValueOrDefault();
+
     public TransientEmbed(EmbedJsonModel model)
         : base(model)
     { }

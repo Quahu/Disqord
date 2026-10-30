@@ -18,4 +18,7 @@ public class ResolvedUnfurledMediaItemJsonModel : UnfurledMediaItemJsonModel
 
     [JsonProperty("loading_state")]
     public UnfurledMediaItemLoadingState? LoadingState;
+
+    [JsonProperty("content_scan_metadata")]
+    public ContentScanMetadataJsonModel? ContentScanMetadata;
 }

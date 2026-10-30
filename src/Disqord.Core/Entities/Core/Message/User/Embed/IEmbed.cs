@@ -84,4 +84,9 @@ public interface IEmbed : IEntity
     ///     Gets the fields of this embed.
     /// </summary>
     IReadOnlyList<IEmbedField> Fields { get; }
+
+    /// <summary>
+    ///     Gets the flags of this embed.
+    /// </summary>
+    EmbedFlags Flags { get; }
 }

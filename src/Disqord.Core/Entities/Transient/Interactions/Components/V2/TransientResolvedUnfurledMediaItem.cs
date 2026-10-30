@@ -15,5 +15,18 @@ public class TransientResolvedUnfurledMediaItem(ResolvedUnfurledMediaItemJsonMod
 
     public UnfurledMediaItemLoadingState? LoadingState => Model.LoadingState;
 
+    public IContentScanMetadata? ContentScanMetadata
+    {
+        get
+        {
+            if (Model.ContentScanMetadata == null)
+            {
+                return null;
+            }
+
+            return field ??= new TransientContentScanMetadata(Model.ContentScanMetadata);
+        }
+    }
+
     public new ResolvedUnfurledMediaItemJsonModel Model => (ResolvedUnfurledMediaItemJsonModel) base.Model;
 }

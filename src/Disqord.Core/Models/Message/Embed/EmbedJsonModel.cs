@@ -45,6 +45,9 @@ public class EmbedJsonModel : JsonModel
     [JsonProperty("fields")]
     public Optional<EmbedFieldJsonModel[]> Fields;
 
+    [JsonProperty("flags")]
+    public Optional<EmbedFlags> Flags;
+
     /// <inheritdoc />
     protected override void OnValidate()
     {

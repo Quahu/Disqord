@@ -11,4 +11,10 @@ public interface IResolvedUnfurledMediaItem : IUnfurledMediaItem
     string? ContentType { get; }
 
     UnfurledMediaItemLoadingState? LoadingState { get; }
+
+    /// <summary>
+    ///     Gets the results of Discord's content scanning of this media item.
+    ///     Returns <see langword="null"/> if the media item has not been scanned.
+    /// </summary>
+    IContentScanMetadata? ContentScanMetadata { get; }
 }

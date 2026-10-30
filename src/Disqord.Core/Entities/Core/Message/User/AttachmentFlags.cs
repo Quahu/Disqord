@@ -31,7 +31,22 @@ public enum AttachmentFlags
     Spoiler = 1 << 3,
 
     /// <summary>
+    ///     The attachment was flagged as explicit by Discord's content scanning.
+    /// </summary>
+    ContainsExplicitContent = 1 << 4,
+
+    /// <summary>
     ///     The attachment is an animated image.
     /// </summary>
     Animated = 1 << 5,
+
+    /// <summary>
+    ///     The attachment was flagged as gore by Discord's content scanning.
+    /// </summary>
+    ContainsGoreContent = 1 << 6,
+
+    /// <summary>
+    ///     The attachment was flagged as self-harm by Discord's content scanning.
+    /// </summary>
+    ContainsSelfHarmContent = 1 << 7,
 }
