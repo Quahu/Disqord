@@ -12,6 +12,8 @@ public enum AuditLogActionType
     OverwriteUpdated = 14,
     OverwriteDeleted = 15,
 
+    ChannelsReordered = 16,
+
     MemberKicked = 20,
     MembersPruned = 21,
     MemberBanned = 22,
@@ -25,6 +27,7 @@ public enum AuditLogActionType
     RoleCreated = 30,
     RoleUpdated = 31,
     RoleDeleted = 32,
+    RolesReordered = 33,
 
     InviteCreated = 40,
     InviteUpdated = 41,

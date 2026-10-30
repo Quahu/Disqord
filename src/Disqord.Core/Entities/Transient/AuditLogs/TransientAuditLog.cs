@@ -72,6 +72,7 @@ public class TransientAuditLog : TransientClientEntity<AuditLogEntryJsonModel>, 
             AuditLogActionType.ChannelCreated => new TransientChannelCreatedAuditLog(client, guildId, log, entry),
             AuditLogActionType.ChannelUpdated => new TransientChannelUpdatedAuditLog(client, guildId, log, entry),
             AuditLogActionType.ChannelDeleted => new TransientChannelDeletedAuditLog(client, guildId, log, entry),
+            AuditLogActionType.ChannelsReordered => new TransientChannelsReorderedAuditLog(client, guildId, log, entry),
 
             // Overwrite
             AuditLogActionType.OverwriteCreated => new TransientOverwriteCreatedAuditLog(client, guildId, log, entry),
@@ -93,6 +94,7 @@ public class TransientAuditLog : TransientClientEntity<AuditLogEntryJsonModel>, 
             AuditLogActionType.RoleCreated => new TransientRoleCreatedAuditLog(client, guildId, log, entry),
             AuditLogActionType.RoleUpdated => new TransientRoleUpdatedAuditLog(client, guildId, log, entry),
             AuditLogActionType.RoleDeleted => new TransientRoleDeletedAuditLog(client, guildId, log, entry),
+            AuditLogActionType.RolesReordered => new TransientRolesReorderedAuditLog(client, guildId, log, entry),
 
             // Invite
             AuditLogActionType.InviteCreated => new TransientInviteCreatedAuditLog(client, guildId, log, entry),

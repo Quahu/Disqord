@@ -58,9 +58,13 @@ public class AuditLogEntryOptionsJsonModel : JsonModel
     public Optional<Snowflake> MessageId;
 
     /// <summary>
+    ///     <see cref="AuditLogActionType.ChannelsReordered"/>
+    ///     <para/>
     ///     <see cref="AuditLogActionType.MembersMoved"/>
     ///     <para/>
     ///     <see cref="AuditLogActionType.MembersDisconnected"/>
+    ///     <para/>
+    ///     <see cref="AuditLogActionType.RolesReordered"/>
     ///     <para/>
     ///     <see cref="AuditLogActionType.MessagesDeleted"/>
     ///     <para/>

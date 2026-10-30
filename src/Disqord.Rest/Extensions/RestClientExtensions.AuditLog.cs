@@ -111,6 +111,11 @@ public static partial class RestClientExtensions
         if (typeof(IChannelDeletedAuditLog).IsAssignableFrom(type))
             return AuditLogActionType.ChannelDeleted;
 
+        if (typeof(IChannelsReorderedAuditLog).IsAssignableFrom(type))
+        {
+            return AuditLogActionType.ChannelsReordered;
+        }
+
         // Overwrite
         if (typeof(IOverwriteCreatedAuditLog).IsAssignableFrom(type))
             return AuditLogActionType.OverwriteCreated;
@@ -158,6 +163,11 @@ public static partial class RestClientExtensions
 
         if (typeof(IRoleDeletedAuditLog).IsAssignableFrom(type))
             return AuditLogActionType.RoleDeleted;
+
+        if (typeof(IRolesReorderedAuditLog).IsAssignableFrom(type))
+        {
+            return AuditLogActionType.RolesReordered;
+        }
 
         // Invite
         if (typeof(IInviteCreatedAuditLog).IsAssignableFrom(type))
