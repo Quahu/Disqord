@@ -220,6 +220,32 @@ public static partial class RestApiClientExtensions
         return client.ExecuteAsync(route, null, options, cancellationToken);
     }
 
+    public static Task<PermissionsResponseJsonModel> FetchChannelMemberPermissionsAsync(this IRestApiClient client,
+        Snowflake channelId, Snowflake memberId, bool applyImplicitPermissions = true,
+        IRestRequestOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        var queryParameters = new Dictionary<string, object>(1)
+        {
+            ["implicit"] = applyImplicitPermissions
+        };
+
+        var route = Format(Route.Channel.GetMemberPermissions, queryParameters, channelId, memberId);
+        return client.ExecuteAsync<PermissionsResponseJsonModel>(route, null, options, cancellationToken);
+    }
+
+    public static Task<PermissionsResponseJsonModel> FetchChannelRolePermissionsAsync(this IRestApiClient client,
+        Snowflake channelId, Snowflake roleId, bool applyImplicitPermissions = true,
+        IRestRequestOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        var queryParameters = new Dictionary<string, object>(1)
+        {
+            ["implicit"] = applyImplicitPermissions
+        };
+
+        var route = Format(Route.Channel.GetRolePermissions, queryParameters, channelId, roleId);
+        return client.ExecuteAsync<PermissionsResponseJsonModel>(route, null, options, cancellationToken);
+    }
+
     public static Task<InviteJsonModel[]> FetchChannelInvitesAsync(this IRestApiClient client,
         Snowflake channelId,
         IRestRequestOptions? options = null, CancellationToken cancellationToken = default)

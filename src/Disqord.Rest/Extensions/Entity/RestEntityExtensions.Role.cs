@@ -20,4 +20,19 @@ public static partial class RestEntityExtensions
         var client = role.GetRestClient();
         return client.DeleteRoleAsync(role.GuildId, role.Id, options, cancellationToken);
     }
+
+    public static Task<Permissions> FetchGuildPermissionsAsync(this IRole role,
+        IRestRequestOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        var client = role.GetRestClient();
+        return client.FetchGuildRolePermissionsAsync(role.GuildId, role.Id, options, cancellationToken);
+    }
+
+    public static Task<Permissions> FetchChannelPermissionsAsync(this IRole role,
+        Snowflake channelId, bool applyImplicitPermissions = true,
+        IRestRequestOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        var client = role.GetRestClient();
+        return client.FetchChannelRolePermissionsAsync(channelId, role.Id, applyImplicitPermissions, options, cancellationToken);
+    }
 }

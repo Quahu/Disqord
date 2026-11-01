@@ -59,4 +59,19 @@ public static partial class RestEntityExtensions
         var client = member.GetRestClient();
         return client.DeleteBanAsync(member.GuildId, member.Id, options, cancellationToken);
     }
+
+    public static Task<Permissions> FetchGuildPermissionsAsync(this IMember member,
+        IRestRequestOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        var client = member.GetRestClient();
+        return client.FetchGuildMemberPermissionsAsync(member.GuildId, member.Id, options, cancellationToken);
+    }
+
+    public static Task<Permissions> FetchChannelPermissionsAsync(this IMember member,
+        Snowflake channelId, bool applyImplicitPermissions = true,
+        IRestRequestOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        var client = member.GetRestClient();
+        return client.FetchChannelMemberPermissionsAsync(channelId, member.Id, applyImplicitPermissions, options, cancellationToken);
+    }
 }

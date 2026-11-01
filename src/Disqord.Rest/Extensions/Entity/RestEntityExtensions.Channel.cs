@@ -219,6 +219,22 @@ public static partial class RestEntityExtensions
         return client.DeleteOverwriteAsync(channel.Id, targetId, options, cancellationToken);
     }
 
+    public static Task<Permissions> FetchMemberPermissionsAsync(this IGuildChannel channel,
+        Snowflake memberId, bool applyImplicitPermissions = true,
+        IRestRequestOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        var client = channel.GetRestClient();
+        return client.FetchChannelMemberPermissionsAsync(channel.Id, memberId, applyImplicitPermissions, options, cancellationToken);
+    }
+
+    public static Task<Permissions> FetchRolePermissionsAsync(this IGuildChannel channel,
+        Snowflake roleId, bool applyImplicitPermissions = true,
+        IRestRequestOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        var client = channel.GetRestClient();
+        return client.FetchChannelRolePermissionsAsync(channel.Id, roleId, applyImplicitPermissions, options, cancellationToken);
+    }
+
     public static Task<IReadOnlyList<IInvite>> FetchInvitesAsync(this IGuildChannel channel,
         IRestRequestOptions? options = null, CancellationToken cancellationToken = default)
     {

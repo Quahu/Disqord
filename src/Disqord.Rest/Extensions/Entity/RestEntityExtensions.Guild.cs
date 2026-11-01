@@ -321,6 +321,22 @@ public static partial class RestEntityExtensions
         return client.DeleteRoleAsync(guild.Id, roleId, options, cancellationToken);
     }
 
+    public static Task<Permissions> FetchMemberPermissionsAsync(this IGuild guild,
+        Snowflake memberId,
+        IRestRequestOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        var client = guild.GetRestClient();
+        return client.FetchGuildMemberPermissionsAsync(guild.Id, memberId, options, cancellationToken);
+    }
+
+    public static Task<Permissions> FetchRolePermissionsAsync(this IGuild guild,
+        Snowflake roleId,
+        IRestRequestOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        var client = guild.GetRestClient();
+        return client.FetchGuildRolePermissionsAsync(guild.Id, roleId, options, cancellationToken);
+    }
+
     public static Task<int> FetchPruneGuildCountAsync(this IGuild guild,
         int days, IEnumerable<Snowflake>? roleIds = null,
         IRestRequestOptions? options = null, CancellationToken cancellationToken = default)

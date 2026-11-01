@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Disqord.Models;
+using Disqord.Rest.Api.Models;
 using Qommon;
 
 namespace Disqord.Rest.Api;
@@ -300,6 +301,22 @@ public static partial class RestApiClientExtensions
     {
         var route = Format(Route.Guild.DeleteRole, guildId, roleId);
         return client.ExecuteAsync(route, null, options, cancellationToken);
+    }
+
+    public static Task<PermissionsResponseJsonModel> FetchGuildMemberPermissionsAsync(this IRestApiClient client,
+        Snowflake guildId, Snowflake memberId,
+        IRestRequestOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        var route = Format(Route.Guild.GetMemberPermissions, guildId, memberId);
+        return client.ExecuteAsync<PermissionsResponseJsonModel>(route, null, options, cancellationToken);
+    }
+
+    public static Task<PermissionsResponseJsonModel> FetchGuildRolePermissionsAsync(this IRestApiClient client,
+        Snowflake guildId, Snowflake roleId,
+        IRestRequestOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        var route = Format(Route.Guild.GetRolePermissions, guildId, roleId);
+        return client.ExecuteAsync<PermissionsResponseJsonModel>(route, null, options, cancellationToken);
     }
 
     public static Task<PruneJsonModel> FetchPruneGuildCountAsync(this IRestApiClient client,

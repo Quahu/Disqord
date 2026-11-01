@@ -86,6 +86,10 @@ public sealed partial class Route
 
         public static readonly Route DeleteOverwrite = Delete("channels/{0:channel_id}/permissions/{1:overwrite_id}");
 
+        public static readonly Route GetMemberPermissions = Get("channels/{0:channel_id}/permissions/member/{1:user_id}");
+
+        public static readonly Route GetRolePermissions = Get("channels/{0:channel_id}/permissions/role/{1:role_id}");
+
         public static readonly Route FollowNewsChannel = Post("channels/{0:channel_id}/followers");
 
         public static readonly Route GetInvites = Get("channels/{0:channel_id}/invites");
@@ -226,6 +230,10 @@ public sealed partial class Route
         public static readonly Route ModifyRole = Patch("guilds/{0:guild_id}/roles/{1:role_id}");
 
         public static readonly Route DeleteRole = Delete("guilds/{0:guild_id}/roles/{1:role_id}");
+
+        public static readonly Route GetMemberPermissions = Get("guilds/{0:guild_id}/permissions/member/{1:user_id}");
+
+        public static readonly Route GetRolePermissions = Get("guilds/{0:guild_id}/permissions/role/{1:role_id}");
 
         public static readonly Route GetPruneCount = Get("guilds/{0:guild_id}/prune");
 

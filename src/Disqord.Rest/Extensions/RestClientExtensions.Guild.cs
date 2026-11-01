@@ -711,6 +711,34 @@ public static partial class RestClientExtensions
         return client.ApiClient.DeleteRoleAsync(guildId, roleId, options, cancellationToken);
     }
 
+    /// <summary>
+    ///     Fetches the guild permissions of the member, combining their roles with the <c>@everyone</c> role.
+    /// </summary>
+    /// <returns>
+    ///     The guild permissions of the member.
+    /// </returns>
+    public static async Task<Permissions> FetchGuildMemberPermissionsAsync(this IRestClient client,
+        Snowflake guildId, Snowflake memberId,
+        IRestRequestOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        var model = await client.ApiClient.FetchGuildMemberPermissionsAsync(guildId, memberId, options, cancellationToken).ConfigureAwait(false);
+        return model.Permissions;
+    }
+
+    /// <summary>
+    ///     Fetches the guild permissions of the role combined with the <c>@everyone</c> role.
+    /// </summary>
+    /// <returns>
+    ///     The guild permissions of the role.
+    /// </returns>
+    public static async Task<Permissions> FetchGuildRolePermissionsAsync(this IRestClient client,
+        Snowflake guildId, Snowflake roleId,
+        IRestRequestOptions? options = null, CancellationToken cancellationToken = default)
+    {
+        var model = await client.ApiClient.FetchGuildRolePermissionsAsync(guildId, roleId, options, cancellationToken).ConfigureAwait(false);
+        return model.Permissions;
+    }
+
     public static async Task<int> FetchPruneGuildCountAsync(this IRestClient client,
         Snowflake guildId, int days, IEnumerable<Snowflake>? roleIds = null,
         IRestRequestOptions? options = null, CancellationToken cancellationToken = default)
