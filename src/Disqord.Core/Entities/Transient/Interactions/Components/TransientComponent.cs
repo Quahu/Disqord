@@ -23,7 +23,10 @@ public class TransientComponent(ComponentJsonModel model)
             ComponentType.Separator => new TransientSeparatorComponent(Guard.IsOfType<SeparatorComponentJsonModel>(model)),
             ComponentType.Container => new TransientContainerComponent(Guard.IsOfType<ContainerComponentJsonModel>(model)),
             ComponentType.Label => new TransientLabelComponent(Guard.IsOfType<LabelComponentJsonModel>(model)),
-            _ => new TransientBaseComponent<BaseComponentJsonModel>(model)
+            ComponentType.Collapsible => new TransientCollapsibleComponent(Guard.IsOfType<CollapsibleComponentJsonModel>(model)),
+            ComponentType.OverflowMenu => new TransientOverflowMenuComponent(Guard.IsOfType<OverflowMenuComponentJsonModel>(model)),
+            ComponentType.MenuActionItem => new TransientMenuActionItemComponent(Guard.IsOfType<MenuActionItemComponentJsonModel>(model)),
+            _ => new TransientBaseComponent<BaseComponentJsonModel>(model),
         };
     }
 }

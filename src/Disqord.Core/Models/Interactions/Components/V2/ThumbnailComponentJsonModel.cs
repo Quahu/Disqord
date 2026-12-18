@@ -14,6 +14,9 @@ public class ThumbnailComponentJsonModel : BaseComponentJsonModel
     [JsonProperty("spoiler")]
     public Optional<bool> Spoiler;
 
+    [JsonProperty("size")]
+    public Optional<ThumbnailComponentSize> Size;
+
     public ThumbnailComponentJsonModel()
     {
         Type = ComponentType.Thumbnail;

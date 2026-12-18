@@ -18,7 +18,8 @@ public static class TransientModalComponent
             ComponentType.RadioGroup => new TransientModalRadioGroupComponent(Guard.IsOfType<ModalRadioGroupComponentJsonModel>(model)),
             ComponentType.CheckboxGroup => new TransientModalCheckboxGroupComponent(Guard.IsOfType<ModalCheckboxGroupComponentJsonModel>(model)),
             ComponentType.Checkbox => new TransientModalCheckboxComponent(Guard.IsOfType<ModalCheckboxComponentJsonModel>(model)),
-            _ => new TransientModalComponent<ModalBaseComponentJsonModel>(model)
+            ComponentType.ColorPicker => new TransientModalColorPickerComponent(Guard.IsOfType<ModalColorPickerComponentJsonModel>(model)),
+            _ => new TransientModalComponent<ModalBaseComponentJsonModel>(model),
         };
     }
 }

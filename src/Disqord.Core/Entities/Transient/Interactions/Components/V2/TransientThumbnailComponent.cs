@@ -13,4 +13,6 @@ public class TransientThumbnailComponent(ThumbnailComponentJsonModel model)
     public string? Description => Model.Description.GetValueOrDefault();
 
     public bool IsSpoiler => Model.Spoiler.GetValueOrDefault();
+
+    public ThumbnailComponentSize Size => Model.Size.GetValueOrDefault();
 }

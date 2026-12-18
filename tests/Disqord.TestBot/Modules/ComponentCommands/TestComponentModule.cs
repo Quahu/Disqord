@@ -40,6 +40,12 @@ public class TestComponentModule : DiscordComponentModuleBase
         return Response($"This is the callback of {nameof(Button2)} with ID wildcard `{id}`.");
     }
 
+    [ButtonCommand("MenuActionItem:*:*")]
+    public IResult MenuActionItem(string location, string action)
+    {
+        return Response($"This is the callback of {nameof(MenuActionItem)} with wildcards: `{location}` and `{action}`.");
+    }
+
     [SelectionCommand("Selection1:*:*")]
     public IResult Selection1(string value1, Snowflake value2, string[] selectedValues)
     {
@@ -53,6 +59,30 @@ public class TestComponentModule : DiscordComponentModuleBase
     {
         return Response(new LocalInteractionMessageResponse()
             .WithContent($"Your name is {name} and your favorite food is: {string.Join(", ", favoriteFood)}.\n\nYour favorite members are: {string.Join(", ", favoriteMembers.Select(x => x.Mention))}\n\nI got your secret file: {favoriteFiles.FileName}")
+            .WithIsEphemeral());
+    }
+
+    [ButtonCommand("ColorPicker")]
+    public Task ColorPicker()
+    {
+        var modal = new LocalInteractionModalResponse()
+            .WithCustomId(nameof(ColorPickerModal))
+            .WithTitle("Colors")
+            .WithComponents(
+                LocalComponent.Label("Required Color", LocalComponent.ColorPicker("color")),
+                LocalComponent.Label("Default color", LocalComponent.ColorPicker("defaultColor").WithDefaultColor(Color.Random)),
+                LocalComponent.Label("Optional color", LocalComponent.ColorPicker("optionalColor").WithIsRequired(false))
+            );
+
+        return Context.Interaction.Response().SendModalAsync(modal);
+    }
+
+    [ModalCommand("ColorPickerModal")]
+    [BindModalArgumentsByCustomId]
+    public IResult ColorPickerModal(Color color, Color defaultColor, Color? optionalColor = null)
+    {
+        return Response(new LocalInteractionMessageResponse()
+            .WithContent($"Color: `{color}`\nDefault color: `{defaultColor}`\nOptional color: `{optionalColor?.ToString() ?? "none"}`")
             .WithIsEphemeral());
     }
 

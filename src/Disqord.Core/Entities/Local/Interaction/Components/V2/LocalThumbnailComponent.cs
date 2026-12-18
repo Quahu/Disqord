@@ -20,6 +20,11 @@ public class LocalThumbnailComponent : LocalComponent, ILocalComponentMediaItem,
     public Optional<bool> IsSpoiler { get; set; }
 
     /// <summary>
+    ///     Gets or sets the size of this thumbnail.
+    /// </summary>
+    public Optional<ThumbnailComponentSize> Size { get; set; }
+
+    /// <summary>
     ///     Instantiates a new <see cref="LocalThumbnailComponent"/>.
     /// </summary>
     public LocalThumbnailComponent()
@@ -35,6 +40,7 @@ public class LocalThumbnailComponent : LocalComponent, ILocalComponentMediaItem,
         Media = other.Media.Clone();
         Description = other.Description;
         IsSpoiler = other.IsSpoiler;
+        Size = other.Size;
     }
 
     /// <inheritdoc/>
@@ -50,7 +56,8 @@ public class LocalThumbnailComponent : LocalComponent, ILocalComponentMediaItem,
             Id = thumbnailComponent.Id,
             Media = LocalUnfurledMediaItem.CreateFrom(thumbnailComponent.Media),
             Description = thumbnailComponent.Description,
-            IsSpoiler = thumbnailComponent.IsSpoiler
+            IsSpoiler = thumbnailComponent.IsSpoiler,
+            Size = thumbnailComponent.Size,
         };
     }
 }

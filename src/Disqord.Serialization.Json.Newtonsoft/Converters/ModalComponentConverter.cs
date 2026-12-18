@@ -42,7 +42,8 @@ internal sealed class ModalComponentConverter : JsonConverter
             ComponentType.RadioGroup => new ModalRadioGroupComponentJsonModel(),
             ComponentType.CheckboxGroup => new ModalCheckboxGroupComponentJsonModel(),
             ComponentType.Checkbox => new ModalCheckboxComponentJsonModel(),
-            _ => new ModalBaseComponentJsonModel()
+            ComponentType.ColorPicker => new ModalColorPickerComponentJsonModel(),
+            _ => new ModalBaseComponentJsonModel(),
         };
     }
 

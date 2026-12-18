@@ -48,7 +48,11 @@ internal sealed class ComponentConverter : JsonConverter
             ComponentType.RadioGroup => new RadioGroupComponentJsonModel(),
             ComponentType.CheckboxGroup => new CheckboxGroupComponentJsonModel(),
             ComponentType.Checkbox => new CheckboxComponentJsonModel(),
-            _ => new BaseComponentJsonModel()
+            ComponentType.Collapsible => new CollapsibleComponentJsonModel(),
+            ComponentType.OverflowMenu => new OverflowMenuComponentJsonModel(),
+            ComponentType.MenuActionItem => new MenuActionItemComponentJsonModel(),
+            ComponentType.ColorPicker => new ColorPickerComponentJsonModel(),
+            _ => new BaseComponentJsonModel(),
         };
     }
 

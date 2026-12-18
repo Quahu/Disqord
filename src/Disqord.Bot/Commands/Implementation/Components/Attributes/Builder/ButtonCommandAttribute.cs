@@ -3,6 +3,9 @@ namespace Disqord.Bot.Commands.Components;
 /// <summary>
 ///     Marks the decorated method as a button component command.
 /// </summary>
+/// <remarks>
+///     Button commands also handle clicks of menu action items.
+/// </remarks>
 public class ButtonCommandAttribute : ComponentCommandAttribute
 {
     /// <inheritdoc/>

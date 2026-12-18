@@ -180,4 +180,40 @@ public abstract partial class LocalComponent
         return new LocalCheckboxComponent()
             .WithCustomId(customId);
     }
+
+    public static LocalCollapsibleComponent Collapsible(params IEnumerable<LocalCollapsibleItem> items)
+    {
+        return new LocalCollapsibleComponent()
+            .WithItems(items);
+    }
+
+    public static LocalOverflowMenuComponent OverflowMenu(params IEnumerable<LocalOverflowMenuGroup> groups)
+    {
+        return new LocalOverflowMenuComponent()
+            .WithGroups(groups);
+    }
+
+    public static LocalMenuActionItemComponent MenuActionItem(string customId, string label)
+    {
+        return new LocalMenuActionItemComponent
+        {
+            CustomId = customId,
+            Label = label,
+        };
+    }
+
+    public static LocalLinkMenuActionItemComponent LinkMenuActionItem(string url, string label)
+    {
+        return new LocalLinkMenuActionItemComponent
+        {
+            Url = url,
+            Label = label,
+        };
+    }
+
+    public static LocalColorPickerComponent ColorPicker(string customId)
+    {
+        return new LocalColorPickerComponent()
+            .WithCustomId(customId);
+    }
 }

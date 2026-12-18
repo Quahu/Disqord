@@ -47,7 +47,11 @@ internal sealed class ComponentConverter : PolymorphicJsonConverter<BaseComponen
             ComponentType.RadioGroup => typeof(RadioGroupComponentJsonModel),
             ComponentType.CheckboxGroup => typeof(CheckboxGroupComponentJsonModel),
             ComponentType.Checkbox => typeof(CheckboxComponentJsonModel),
-            _ => typeof(BaseComponentJsonModel)
+            ComponentType.Collapsible => typeof(CollapsibleComponentJsonModel),
+            ComponentType.OverflowMenu => typeof(OverflowMenuComponentJsonModel),
+            ComponentType.MenuActionItem => typeof(MenuActionItemComponentJsonModel),
+            ComponentType.ColorPicker => typeof(ColorPickerComponentJsonModel),
+            _ => typeof(BaseComponentJsonModel),
         };
     }
 

@@ -42,4 +42,12 @@ public enum ComponentType : byte
     CheckboxGroup = 22,
 
     Checkbox = 23,
+
+    Collapsible = 24,
+
+    OverflowMenu = 25,
+
+    MenuActionItem = 26,
+
+    ColorPicker = 28,
 }

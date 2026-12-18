@@ -64,7 +64,8 @@ public abstract partial class LocalComponent : ILocalConstruct<LocalComponent>, 
                 {
                     Media = thumbnail.Media.Value.ToModel(),
                     Description = thumbnail.Description,
-                    Spoiler = thumbnail.IsSpoiler
+                    Spoiler = thumbnail.IsSpoiler,
+                    Size = thumbnail.Size,
                 };
 
                 break;
@@ -184,6 +185,71 @@ public abstract partial class LocalComponent : ILocalConstruct<LocalComponent>, 
 
                 break;
             }
+            case LocalCollapsibleComponent collapsible:
+            {
+                model = new CollapsibleComponentJsonModel
+                {
+                    Items = Optional.ConvertOrDefault(collapsible.Items, static items => items.Select(static item => item.ToModel()).ToArray()) ?? [],
+                };
+
+                break;
+            }
+            case LocalOverflowMenuComponent overflowMenu:
+            {
+                model = new OverflowMenuComponentJsonModel
+                {
+                    Groups = Optional.ConvertOrDefault(overflowMenu.Groups, static groups => groups.Select(static group => group.ToModel()).ToArray()) ?? [],
+                };
+
+                break;
+            }
+            case LocalMenuActionItemComponent menuActionItem:
+            {
+                OptionalGuard.HasValue(menuActionItem.CustomId);
+                OptionalGuard.HasValue(menuActionItem.Label);
+
+                model = new MenuActionItemComponentJsonModel
+                {
+                    CustomId = menuActionItem.CustomId,
+                    Label = menuActionItem.Label.Value,
+                    Style = Optional.Convert(menuActionItem.Style, static style => (MenuActionItemComponentStyle) style),
+                    Description = menuActionItem.Description,
+                    Emoji = Optional.Convert(menuActionItem.Emoji, static emoji => emoji.ToModel()),
+                    Disabled = menuActionItem.IsDisabled,
+                };
+
+                break;
+            }
+            case LocalLinkMenuActionItemComponent linkMenuActionItem:
+            {
+                OptionalGuard.HasValue(linkMenuActionItem.Url);
+                OptionalGuard.HasValue(linkMenuActionItem.Label);
+
+                model = new MenuActionItemComponentJsonModel
+                {
+                    Url = linkMenuActionItem.Url,
+                    Label = linkMenuActionItem.Label.Value,
+                    Style = MenuActionItemComponentStyle.Link,
+                    Description = linkMenuActionItem.Description,
+                    Emoji = Optional.Convert(linkMenuActionItem.Emoji, static emoji => emoji.ToModel()),
+                    Disabled = linkMenuActionItem.IsDisabled,
+                };
+
+                break;
+            }
+            case LocalColorPickerComponent colorPicker:
+            {
+                OptionalGuard.HasValue(colorPicker.CustomId);
+
+                model = new ColorPickerComponentJsonModel
+                {
+                    CustomId = colorPicker.CustomId.Value,
+                    Required = colorPicker.IsRequired,
+                    Default = Optional.Convert(colorPicker.DefaultColor, static color => color.RawValue),
+                };
+
+                break;
+            }
             default:
             {
                 throw new InvalidOperationException("Unknown local component type.");
@@ -290,7 +356,10 @@ public abstract partial class LocalComponent : ILocalConstruct<LocalComponent>, 
             ISeparatorComponent separatorComponent => LocalSeparatorComponent.CreateFrom(separatorComponent),
             IContainerComponent containerComponent => LocalContainerComponent.CreateFrom(containerComponent),
             ILabelComponent labelComponent => LocalLabelComponent.CreateFrom(labelComponent),
-            _ => Throw.ArgumentException<LocalComponent>("Unsupported component type.", nameof(component))
+            ICollapsibleComponent collapsibleComponent => LocalCollapsibleComponent.CreateFrom(collapsibleComponent),
+            IOverflowMenuComponent overflowMenuComponent => LocalOverflowMenuComponent.CreateFrom(overflowMenuComponent),
+            IMenuActionItemComponent menuActionItemComponent => LocalMenuActionItemComponentBase.CreateFrom(menuActionItemComponent),
+            _ => Throw.ArgumentException<LocalComponent>("Unsupported component type.", nameof(component)),
         };
     }
 

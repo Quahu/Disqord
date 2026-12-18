@@ -40,7 +40,8 @@ internal sealed class ModalComponentConverter : PolymorphicJsonConverter<ModalBa
             ComponentType.RadioGroup => typeof(ModalRadioGroupComponentJsonModel),
             ComponentType.CheckboxGroup => typeof(ModalCheckboxGroupComponentJsonModel),
             ComponentType.Checkbox => typeof(ModalCheckboxComponentJsonModel),
-            _ => typeof(ModalBaseComponentJsonModel)
+            ComponentType.ColorPicker => typeof(ModalColorPickerComponentJsonModel),
+            _ => typeof(ModalBaseComponentJsonModel),
         };
     }
 

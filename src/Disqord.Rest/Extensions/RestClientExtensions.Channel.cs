@@ -1045,6 +1045,16 @@ public static partial class RestClientExtensions
 
     private static bool IsComponentsV2FlagNeeded(IEnumerable<LocalComponent>? components)
     {
-        return components != null && (components.Any(static component => component.IsComponentV2()) || components.Count() > 5);
+        return components != null && (components.Any(static component => IsOrContainsComponentV2(component)) || components.Count() > 5);
+    }
+
+    private static bool IsOrContainsComponentV2(LocalComponent component)
+    {
+        if (component is LocalRowComponent row)
+        {
+            return row.Components.GetValueOrDefault()?.Any(static child => child.IsComponentV2()) == true;
+        }
+
+        return component.IsComponentV2();
     }
 }
