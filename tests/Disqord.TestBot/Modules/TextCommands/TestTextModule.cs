@@ -102,7 +102,6 @@ public class TestTextModule : DiscordTextModuleBase
                     LocalComponent.TextDisplay("An overflow menu as a section accessory.")),
                 LocalComponent.TextDisplay("An overflow menu in a row, next to a button:"),
                 LocalComponent.Row(
-                    LocalComponent.Button($"{nameof(Button2)}:{Context.AuthorId}", "Button"),
                     CreateOverflowMenu("Row"))));
     }
 
@@ -135,8 +134,7 @@ public class TestTextModule : DiscordTextModuleBase
                         .WithEmoji(LocalEmoji.Unicode("🔒"))
                         .WithIsDisabled(),
                     LocalComponent.MenuActionItem($"MenuActionItem:{location}:Delete", "Delete")
-                        .WithStyle(LocalMenuActionItemComponentStyle.Danger)
-                        .WithEmoji(LocalEmoji.Unicode("🗑️"))),
+                        .WithStyle(LocalMenuActionItemComponentStyle.Danger)),
             new LocalOverflowMenuGroup()
                 .WithComponents(LocalComponent.LinkMenuActionItem("https://github.com/Quahu/Disqord", "Disqord on GitHub")));
     }
