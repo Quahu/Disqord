@@ -37,6 +37,7 @@
   </Folder>
   <Folder Name="/Source/Main/">
     <Project Path="src/Disqord.Abstractions/Disqord.Abstractions.csproj" />
+    <Project Path="src/Disqord.EmojiMap/Disqord.EmojiMap.csproj" />
     <Project Path="src/Disqord/Disqord.csproj" />
   </Folder>
   <Folder Name="/Source/Main/Bot/">
@@ -50,5 +51,7 @@
     <Project Path="tests/Disqord.TestBot/Disqord.TestBot.csproj" />
     <Project Path="tests/Disqord.Tests/Disqord.Tests.csproj" />
   </Folder>
-  <Folder Name="/Tools/" />
+  <Folder Name="/Tools/">
+    <Project Path="tools/Disqord.EmojiMap.Generator/Disqord.EmojiMap.Generator.csproj" />
+  </Folder>
 </Solution>

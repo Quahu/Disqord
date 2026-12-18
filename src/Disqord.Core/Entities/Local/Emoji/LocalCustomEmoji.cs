@@ -111,6 +111,8 @@ public class LocalCustomEmoji : LocalEmoji, ICustomEmoji, ILocalConstruct<LocalC
     ///     Attempts to parse the specified value into a <see cref="LocalCustomEmoji"/>.
     /// </summary>
     /// <remarks>
+    ///     Supports the <c>&lt;:name:id&gt;</c> format, e.g. <c>&lt;:professor:667582610431803437&gt;</c>,
+    ///     and the animated <c>&lt;a:name:id&gt;</c> format.
     ///     If <see langword="true"/> is returned <paramref name="result"/>
     ///     is guaranteed to have the <see cref="Id"/> and <see cref="LocalEmoji.Name"/> properties
     ///     set to valid values.
@@ -149,5 +151,37 @@ public class LocalCustomEmoji : LocalEmoji, ICustomEmoji, ILocalConstruct<LocalC
 
         result = new LocalCustomEmoji(id, new string(nameSpan), isAnimated);
         return true;
+    }
+
+    /// <inheritdoc cref="Parse(ReadOnlySpan{char})"/>
+    public static LocalCustomEmoji Parse(string value)
+    {
+        Guard.IsNotNull(value);
+
+        return Parse(value.AsSpan());
+    }
+
+    /// <summary>
+    ///     Parses the specified value into a <see cref="LocalCustomEmoji"/>.
+    /// </summary>
+    /// <remarks>
+    ///     Supports the <c>&lt;:name:id&gt;</c> format, e.g. <c>&lt;:professor:667582610431803437&gt;</c>,
+    ///     and the animated <c>&lt;a:name:id&gt;</c> format.
+    /// </remarks>
+    /// <param name="value"> The input value. </param>
+    /// <returns>
+    ///     The parsed emoji, with the <see cref="Id"/> and <see cref="LocalEmoji.Name"/> properties set.
+    /// </returns>
+    /// <exception cref="FormatException">
+    ///     The value is not a custom emoji.
+    /// </exception>
+    public static LocalCustomEmoji Parse(ReadOnlySpan<char> value)
+    {
+        if (!TryParse(value, out var result))
+        {
+            throw new FormatException("The value is not a custom emoji.");
+        }
+
+        return result;
     }
 }

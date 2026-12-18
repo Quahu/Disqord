@@ -1,1 +1,2 @@
 *.cs linguist-language=csharp
+src/Disqord.EmojiMap/Data/emoji-map.json text eol=lf

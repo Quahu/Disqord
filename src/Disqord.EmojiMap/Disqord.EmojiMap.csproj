@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="../Disqord.targets"/>
+    <PropertyGroup>
+        <Version>1.0.0</Version>
+        <Description>Discord's default Unicode emoji data: names, aliases, emoticon shortcuts, skin tones, categories, etc.</Description>
+    </PropertyGroup>
+    <PropertyGroup>
+        <EmojiMapDataFile>$(MSBuildThisFileDirectory)Data\emoji-map.json</EmojiMapDataFile>
+        <EmojiMapCompressionScript>$(MSBuildThisFileDirectory)CompressEmojiMapData.ps1</EmojiMapCompressionScript>
+        <EmojiMapResourceName>Disqord.EmojiMap.emoji-map.json.gz</EmojiMapResourceName>
+    </PropertyGroup>
+    <ItemGroup>
+        <UpToDateCheckInput Include="$(EmojiMapDataFile);$(EmojiMapCompressionScript)"/>
+    </ItemGroup>
+    <ItemGroup>
+        <PackageReference Include="Qommon" Version="4.0.1"/>
+    </ItemGroup>
+    <Target Name="CompressEmojiMapData" Inputs="$(EmojiMapDataFile);$(EmojiMapCompressionScript);$(MSBuildProjectFullPath)" Outputs="$(IntermediateOutputPath)emoji-map.json.gz">
+        <MakeDir Directories="$(IntermediateOutputPath)"/>
+        <Exec Command="pwsh -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(EmojiMapCompressionScript)&quot; -SourceFile &quot;$(EmojiMapDataFile)&quot; -DestinationFile &quot;$(IntermediateOutputPath)emoji-map.json.gz&quot;" EnvironmentVariables="NO_COLOR=1"/>
+    </Target>
+    <Target Name="EmbedEmojiMapData" DependsOnTargets="CompressEmojiMapData" BeforeTargets="BeforeBuild">
+        <ItemGroup>
+            <EmbeddedResource Include="$(IntermediateOutputPath)emoji-map.json.gz" LogicalName="$(EmojiMapResourceName)"/>
+            <FileWrites Include="$(IntermediateOutputPath)emoji-map.json.gz"/>
+        </ItemGroup>
+    </Target>
+</Project>

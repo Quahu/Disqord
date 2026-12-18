@@ -7,6 +7,7 @@
     <Import Project="../Disqord.targets"/>
     <ItemGroup>
         <ProjectReference Include="..\Disqord\Disqord.csproj"/>
+        <ProjectReference Include="..\Disqord.EmojiMap\Disqord.EmojiMap.csproj"/>
         <PackageReference Include="Qmmands" Version="6.0.0-alpha8"/>
     </ItemGroup>
     <ItemGroup>

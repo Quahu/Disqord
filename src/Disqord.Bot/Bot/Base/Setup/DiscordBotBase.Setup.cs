@@ -148,6 +148,9 @@ public abstract partial class DiscordBotBase
         typeParserProvider.AddParser(new ColorTypeParser());
         typeParserProvider.AddParser(new CustomEmojiTypeParser());
         typeParserProvider.AddParser(new GuildEmojiTypeParser());
+        typeParserProvider.AddParser(new EmojiTypeParser());
+        typeParserProvider.AddParser(new LocalEmojiTypeParser());
+        typeParserProvider.AddParser(new DefaultEmojiInfoTypeParser());
         typeParserProvider.AddParser(new GuildChannelTypeParser<IGuildChannel>());
         typeParserProvider.AddParser(new GuildChannelTypeParser<ICategorizableGuildChannel>());
         typeParserProvider.AddParser(new GuildChannelTypeParser<IMessageGuildChannel>());

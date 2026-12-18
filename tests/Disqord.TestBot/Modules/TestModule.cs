@@ -1,8 +1,10 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using Disqord.Bot;
 using Disqord.Bot.Commands;
 using Disqord.Bot.Commands.Text;
+using Disqord.EmojiMap;
 using Disqord.Extensions.Interactivity;
 using Disqord.Extensions.Interactivity.Menus;
 using Disqord.Extensions.Interactivity.Menus.Paged;
@@ -169,6 +171,22 @@ namespace Disqord.TestBot.Modules
         public IResult Id(Snowflake id)
         {
             return Response($"{id}: {id.CreatedAt}");
+        }
+
+        [TextCommand("emoji")]
+        public IResult Emoji(IEmoji emoji)
+        {
+            if (emoji is ICustomEmoji customEmoji)
+            {
+                return Response($"Custom emoji. Name: `{customEmoji.Name}` ID: `{customEmoji.Id}`");
+            }
+
+            if (!emoji.TryGetDefaultEmojiInfo(out var defaultEmojiInfo))
+            {
+                return Response("Unrecognized emoji.");
+            }
+
+            return Response($"Default emoji. Names: {string.Join(", ", defaultEmojiInfo.Names.Select(Markdown.Code))} Category: `{defaultEmojiInfo.Category}` URL: {defaultEmojiInfo.SvgUrl}");
         }
     }
 }
